@@ -96,6 +96,10 @@ const requiredRlsTables = [
   "message_escalation_events",
   "emergency_alert_launches",
   "emergency_alert_responses"
+  "open_shift_claims",
+  "shift_swap_requests",
+  "time_off_requests",
+  "employee_availability"
 ];
 
 for (const table of requiredRlsTables) {
@@ -152,6 +156,16 @@ for (const helper of [
   "internal.publish_urgent_message",
   "public.publish_urgent_message",
   "fn_emergency_alert_launch_audit"
+  "internal.decide_open_shift_claim",
+  "public.decide_open_shift_claim",
+  "internal.decide_shift_swap",
+  "public.decide_shift_swap",
+  "internal.decide_time_off_request",
+  "public.decide_time_off_request",
+  "internal.respond_to_shift_swap",
+  "public.respond_to_shift_swap",
+  "internal.get_scheduling_config_layers",
+  "public.get_scheduling_config_layers"
 ]) {
   if (!combinedSql.includes(`function ${helper}`)) {
     throw new Error(`Migrations do not define ${helper}.`);
