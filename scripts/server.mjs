@@ -27,6 +27,7 @@ import { registerPmPlanRoutes } from "../src/lib/http/pm-plans-routes.mjs";
 import { registerSchedulingRoutes } from "../src/lib/http/scheduling-routes.mjs";
 import { registerSchedulingSelfServiceRoutes } from "../src/lib/http/scheduling-self-service-routes.mjs";
 import { registerCommunicationRoutes } from "../src/lib/http/communications-routes.mjs";
+import { registerCommunicationsEscalationRoutes } from "../src/lib/http/communications-escalation-routes.mjs";
 import { registerTrainingRoutes } from "../src/lib/http/training-routes.mjs";
 import { registerSearchRoutes } from "../src/lib/http/search-routes.mjs";
 import { registerAuthRoutes } from "../src/lib/http/auth-routes.mjs";
@@ -340,6 +341,8 @@ registerSchedulingRoutes(userRouter, { authenticate, sendJson, readBody });
 registerSchedulingSelfServiceRoutes(userRouter, { authenticate, sendJson, readBody });
 // Communications: messages + acknowledgements (communications.read / .publish).
 registerCommunicationRoutes(userRouter, { authenticate, sendJson, readBody });
+// Communications emergency mode (CM-13) + polled inbox summary (CM-16).
+registerCommunicationsEscalationRoutes(userRouter, { authenticate, sendJson, readBody });
 // Training: courses, assignments, and completions (training.read / .manage).
 registerTrainingRoutes(userRouter, { authenticate, sendJson, readBody });
 // Global search (P-8): GET /api/v1/search?facilityId=&q= fans out over
